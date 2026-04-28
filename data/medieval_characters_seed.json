@@ -1,0 +1,993 @@
+{
+  "meta": {
+    "schemaVersion": 2,
+    "canonicalLanguage": "it",
+    "supportedLanguages": [
+      "it",
+      "en",
+      "ru"
+    ],
+    "generatedAt": "2026-04-28T13:56:44.855Z",
+    "period": {
+      "label": "Esteso",
+      "start": 500,
+      "end": 2026
+    },
+    "model": "deepseek-chat/cache-consolidation",
+    "target": 9,
+    "actual": 9
+  },
+  "places": [
+    {
+      "id": "place_belgrade",
+      "lat": 44.7866,
+      "lon": 20.4489,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "Belgrado"
+        },
+        "en": {
+          "name": "Belgrade"
+        },
+        "ru": {
+          "name": "Белград"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_berlin",
+      "lat": 52.516667,
+      "lon": 13.383333,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "Berlino"
+        },
+        "en": {
+          "name": "Berlin"
+        },
+        "ru": {
+          "name": "Берлин"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_blenheim_palace",
+      "lat": 51.8417,
+      "lon": -1.3614,
+      "type": "palace",
+      "labels": {
+        "it": {
+          "name": "Palazzo di Blenheim"
+        },
+        "en": {
+          "name": "Blenheim Palace"
+        },
+        "ru": {
+          "name": "Бленхеймский дворец"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_braunau_am_inn",
+      "lat": 48.2561,
+      "lon": 13.0434,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "Braunau am Inn"
+        },
+        "en": {
+          "name": "Braunau am Inn"
+        },
+        "ru": {
+          "name": "Браунау-ам-Инн"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_gori",
+      "lat": 41.9811,
+      "lon": 44.1094,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "Gori"
+        },
+        "en": {
+          "name": "Gori"
+        },
+        "ru": {
+          "name": "Гори"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_hyde_park",
+      "lat": 41.7942,
+      "lon": -73.9331,
+      "type": "town",
+      "labels": {
+        "it": {
+          "name": "Hyde Park"
+        },
+        "en": {
+          "name": "Hyde Park"
+        },
+        "ru": {
+          "name": "Гайд-Парк"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_jalta",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "Jalta"
+        },
+        "en": {
+          "name": "Jalta"
+        },
+        "ru": {
+          "name": "Jalta"
+        }
+      },
+      "source": "kb-editor-manual"
+    },
+    {
+      "id": "place_kumrovec",
+      "lat": 46.0833,
+      "lon": 15.6833,
+      "type": "village",
+      "labels": {
+        "it": {
+          "name": "Kumrovec"
+        },
+        "en": {
+          "name": "Kumrovec"
+        },
+        "ru": {
+          "name": "Кумровец"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_london",
+      "lat": 51.5074,
+      "lon": -0.1278,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "Londra"
+        },
+        "en": {
+          "name": "London"
+        },
+        "ru": {
+          "name": "Лондон"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_mexico_city",
+      "lat": 19.4326,
+      "lon": -99.1332,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "Città del Messico"
+        },
+        "en": {
+          "name": "Mexico City"
+        },
+        "ru": {
+          "name": "Мехико"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_moscow",
+      "lat": 55.7558,
+      "lon": 37.6173,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "Mosca"
+        },
+        "en": {
+          "name": "Moscow"
+        },
+        "ru": {
+          "name": "Москва"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_mount_vernon",
+      "lat": 38.7073,
+      "lon": -77.0862,
+      "type": "plantation",
+      "labels": {
+        "it": {
+          "name": "Mount Vernon"
+        },
+        "en": {
+          "name": "Mount Vernon"
+        },
+        "ru": {
+          "name": "Маунт-Вернон"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_munich",
+      "lat": 48.1351,
+      "lon": 11.582,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "Monaco di Baviera"
+        },
+        "en": {
+          "name": "Munich"
+        },
+        "ru": {
+          "name": "Мюнхен"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_philadelphia",
+      "lat": 39.9526,
+      "lon": -75.1652,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "Filadelfia"
+        },
+        "en": {
+          "name": "Philadelphia"
+        },
+        "ru": {
+          "name": "Филадельфия"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_pope_creek",
+      "lat": 38.1307,
+      "lon": -76.9525,
+      "type": "farm",
+      "labels": {
+        "it": {
+          "name": "Pope Creek"
+        },
+        "en": {
+          "name": "Pope Creek"
+        },
+        "ru": {
+          "name": "Поуп-Крик"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_pribor",
+      "lat": 49.6403,
+      "lon": 18.62,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "Příbor"
+        },
+        "en": {
+          "name": "Příbor"
+        },
+        "ru": {
+          "name": "Пршибор"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_saint_petersburg",
+      "lat": 59.9343,
+      "lon": 30.3351,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "San Pietroburgo"
+        },
+        "en": {
+          "name": "Saint Petersburg"
+        },
+        "ru": {
+          "name": "Санкт-Петербург"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_simbirsk",
+      "lat": 54.3167,
+      "lon": 48.3667,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "Simbirsk"
+        },
+        "en": {
+          "name": "Simbirsk"
+        },
+        "ru": {
+          "name": "Симбирск"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_vienna",
+      "lat": 48.2082,
+      "lon": 16.3738,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "Vienna"
+        },
+        "en": {
+          "name": "Vienna"
+        },
+        "ru": {
+          "name": "Вена"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_warm_springs",
+      "lat": 32.8904,
+      "lon": -84.6813,
+      "type": "town",
+      "labels": {
+        "it": {
+          "name": "Warm Springs"
+        },
+        "en": {
+          "name": "Warm Springs"
+        },
+        "ru": {
+          "name": "Уорм-Спрингс"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_washington_dc",
+      "lat": 38.9072,
+      "lon": -77.0369,
+      "type": "city",
+      "labels": {
+        "it": {
+          "name": "Washington"
+        },
+        "en": {
+          "name": "Washington, D.C."
+        },
+        "ru": {
+          "name": "Вашингтон"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_woodstock",
+      "lat": 51.8447,
+      "lon": -1.3537,
+      "type": "town",
+      "labels": {
+        "it": {
+          "name": "Woodstock"
+        },
+        "en": {
+          "name": "Woodstock"
+        },
+        "ru": {
+          "name": "Вудсток"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "place_yanovka",
+      "lat": 47.5,
+      "lon": 31,
+      "type": "village",
+      "labels": {
+        "it": {
+          "name": "Yanovka"
+        },
+        "en": {
+          "name": "Yanovka"
+        },
+        "ru": {
+          "name": "Яновка"
+        }
+      },
+      "source": "deepseek_llm"
+    }
+  ],
+  "events": [
+    {
+      "id": "event_american_revolution",
+      "year": 1775,
+      "placeId": "place_philadelphia",
+      "labels": {
+        "it": {
+          "name": "Rivoluzione americana",
+          "description": "Conflitto per l'indipendenza delle Tredici Colonie dalla Gran Bretagna"
+        },
+        "en": {
+          "name": "American Revolution",
+          "description": "Conflict for independence of the Thirteen Colonies from Great Britain"
+        },
+        "ru": {
+          "name": "Американская революция",
+          "description": "Конфликт за независимость Тринадцати колоний от Великобритании"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "event_great_patriotic_war",
+      "year": 1941,
+      "placeId": "place_moscow",
+      "labels": {
+        "it": {
+          "name": "Grande guerra patriottica",
+          "description": "Fronte orientale della Seconda guerra mondiale"
+        },
+        "en": {
+          "name": "Great Patriotic War",
+          "description": "Eastern Front of World War II"
+        },
+        "ru": {
+          "name": "Великая Отечественная война",
+          "description": "Восточный фронт Второй мировой войны"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "event_new_deal",
+      "year": 1933,
+      "placeId": "place_washington_dc",
+      "labels": {
+        "it": {
+          "name": "New Deal",
+          "description": "Serie di programmi economici e sociali per la ripresa dalla Grande Depressione"
+        },
+        "en": {
+          "name": "New Deal",
+          "description": "Series of economic and social programs for recovery from the Great Depression"
+        },
+        "ru": {
+          "name": "Новый курс",
+          "description": "Серия экономических и социальных программ для выхода из Великой депрессии"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "event_october_revolution",
+      "year": 1917,
+      "placeId": "place_saint_petersburg",
+      "labels": {
+        "it": {
+          "name": "Rivoluzione d'Ottobre",
+          "description": "Rivoluzione bolscevica che portò Lenin al potere"
+        },
+        "en": {
+          "name": "October Revolution",
+          "description": "Bolshevik revolution that brought Lenin to power"
+        },
+        "ru": {
+          "name": "Октябрьская революция",
+          "description": "Большевистская революция, приведшая Ленина к власти"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "event_pearl_harbor",
+      "year": 1941,
+      "placeId": "place_washington_dc",
+      "labels": {
+        "it": {
+          "name": "Attacco di Pearl Harbor",
+          "description": "Attacco giapponese che portò gli USA nella Seconda Guerra Mondiale"
+        },
+        "en": {
+          "name": "Attack on Pearl Harbor",
+          "description": "Japanese attack that brought the US into World War II"
+        },
+        "ru": {
+          "name": "Нападение на Перл-Харбор",
+          "description": "Японская атака, втянувшая США во Вторую мировую войну"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "event_presidency",
+      "year": 1789,
+      "placeId": "place_philadelphia",
+      "labels": {
+        "it": {
+          "name": "Presidenza di George Washington",
+          "description": "Primo presidente degli Stati Uniti"
+        },
+        "en": {
+          "name": "George Washington's presidency",
+          "description": "First president of the United States"
+        },
+        "ru": {
+          "name": "Президентство Джорджа Вашингтона",
+          "description": "Первый президент Соединённых Штатов"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "event_russian_civil_war",
+      "year": 1918,
+      "placeId": "place_moscow",
+      "labels": {
+        "it": {
+          "name": "Guerra civile russa",
+          "description": "Conflitto tra bolscevichi e forze controrivoluzionarie"
+        },
+        "en": {
+          "name": "Russian Civil War",
+          "description": "Conflict between Bolsheviks and counter-revolutionary forces"
+        },
+        "ru": {
+          "name": "Гражданская война в России",
+          "description": "Конфликт между большевиками и контрреволюционными силами"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "event_russian_revolution_1917",
+      "year": 1917,
+      "placeId": "place_saint_petersburg",
+      "labels": {
+        "it": {
+          "name": "Rivoluzione Russa",
+          "description": "Rivoluzione del 1917 in Russia"
+        },
+        "en": {
+          "name": "Russian Revolution",
+          "description": "1917 revolution in Russia"
+        },
+        "ru": {
+          "name": "Русская революция",
+          "description": "Революция 1917 года в России"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "event_second_world_war",
+      "year": 1939,
+      "placeId": "place_london",
+      "labels": {
+        "it": {
+          "name": "Seconda Guerra Mondiale",
+          "description": "Conflitto globale in cui Churchill fu Primo Ministro del Regno Unito."
+        },
+        "en": {
+          "name": "Second World War",
+          "description": "Global conflict in which Churchill served as Prime Minister of the United Kingdom."
+        },
+        "ru": {
+          "name": "Вторая мировая война",
+          "description": "Глобальный конфликт, в котором Черчилль был премьер-министром Великобритании."
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "event_world_war_ii",
+      "year": 1939,
+      "placeId": "place_berlin",
+      "labels": {
+        "it": {
+          "name": "Seconda Guerra Mondiale",
+          "description": "Conflitto globale iniziato con l'invasione della Polonia da parte della Germania nazista."
+        },
+        "en": {
+          "name": "World War II",
+          "description": "Global war started by Nazi Germany's invasion of Poland."
+        },
+        "ru": {
+          "name": "Вторая мировая война",
+          "description": "Глобальный конфликт, начавшийся с вторжения нацистской Германии в Польшу."
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "event_yugoslavia_formation",
+      "year": 1945,
+      "placeId": "place_belgrade",
+      "labels": {
+        "it": {
+          "name": "Formazione della Jugoslavia socialista",
+          "description": "Dopo la seconda guerra mondiale, Tito guida la creazione della Repubblica Socialista Federale di Jugoslavia."
+        },
+        "en": {
+          "name": "Formation of socialist Yugoslavia",
+          "description": "After World War II, Tito leads the creation of the Socialist Federal Republic of Yugoslavia."
+        },
+        "ru": {
+          "name": "Образование социалистической Югославии",
+          "description": "После Второй мировой войны Тито руководит созданием Социалистической Федеративной Республики Югославия."
+        }
+      },
+      "source": "deepseek_llm"
+    }
+  ],
+  "characters": [
+    {
+      "id": "char_adolf_hitler_1889",
+      "birth": 1889,
+      "death": 1945,
+      "birthPlaceId": "place_braunau_am_inn",
+      "mainPlaceId": "place_berlin",
+      "placeIds": [
+        "place_braunau_am_inn",
+        "place_berlin",
+        "place_munich",
+        "place_vienna"
+      ],
+      "eventIds": [
+        "event_world_war_ii"
+      ],
+      "labels": {
+        "it": {
+          "name": "Adolf Hitler",
+          "type": "Dittatore e politico",
+          "description": "Führer della Germania nazista, responsabile della Seconda Guerra Mondiale e dell'Olocausto.",
+          "nation": "Germania"
+        },
+        "en": {
+          "name": "Adolf Hitler",
+          "type": "Dictator and politician",
+          "description": "Führer of Nazi Germany, responsible for World War II and the Holocaust.",
+          "nation": "Germany"
+        },
+        "ru": {
+          "name": "Адольф Гитлер",
+          "type": "Диктатор и политик",
+          "description": "Фюрер нацистской Германии, ответственный за Вторую мировую войну и Холокост.",
+          "nation": "Германия"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "char_franklin_d_roosevelt_1882",
+      "birth": 1882,
+      "death": 1945,
+      "birthPlaceId": "place_hyde_park",
+      "mainPlaceId": "place_washington_dc",
+      "placeIds": [
+        "place_hyde_park",
+        "place_washington_dc",
+        "place_warm_springs",
+        "place_jalta"
+      ],
+      "eventIds": [
+        "event_new_deal",
+        "event_pearl_harbor"
+      ],
+      "labels": {
+        "it": {
+          "name": "Franklin Delano Roosevelt",
+          "type": "Politico",
+          "description": "32º presidente degli Stati Uniti, guidò il paese durante la Grande Depressione e la Seconda Guerra Mondiale",
+          "nation": "Stati Uniti"
+        },
+        "en": {
+          "name": "Franklin Delano Roosevelt",
+          "type": "Politician",
+          "description": "32nd President of the United States, led the country during the Great Depression and World War II",
+          "nation": "United States"
+        },
+        "ru": {
+          "name": "Франклин Делано Рузвельт",
+          "type": "Политик",
+          "description": "32-й президент Соединённых Штатов, руководил страной во время Великой депрессии и Второй мировой войны",
+          "nation": "Соединённые Штаты"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "char_george_washington_1732",
+      "birth": 1732,
+      "death": 1799,
+      "birthPlaceId": "place_pope_creek",
+      "mainPlaceId": "place_mount_vernon",
+      "placeIds": [
+        "place_pope_creek",
+        "place_mount_vernon",
+        "place_philadelphia"
+      ],
+      "eventIds": [
+        "event_american_revolution",
+        "event_presidency"
+      ],
+      "labels": {
+        "it": {
+          "name": "George Washington",
+          "type": "Generale e politico",
+          "description": "Primo presidente degli Stati Uniti e comandante in capo dell'esercito continentale",
+          "nation": "Stati Uniti"
+        },
+        "en": {
+          "name": "George Washington",
+          "type": "General and politician",
+          "description": "First president of the United States and commander-in-chief of the Continental Army",
+          "nation": "United States"
+        },
+        "ru": {
+          "name": "Джордж Вашингтон",
+          "type": "Генерал и политик",
+          "description": "Первый президент Соединённых Штатов и главнокомандующий Континентальной армией",
+          "nation": "Соединённые Штаты"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "char_joseph_stalin_1878",
+      "birth": 1878,
+      "death": 1953,
+      "birthPlaceId": "place_gori",
+      "mainPlaceId": "place_moscow",
+      "placeIds": [
+        "place_gori",
+        "place_moscow",
+        "place_saint_petersburg",
+        "place_vienna",
+        "place_jalta"
+      ],
+      "eventIds": [
+        "event_russian_civil_war",
+        "event_great_patriotic_war"
+      ],
+      "labels": {
+        "it": {
+          "name": "Iosif Stalin",
+          "type": "Dittatore e politico",
+          "description": "Segretario generale del Partito Comunista dell'Unione Sovietica",
+          "nation": "Unione Sovietica"
+        },
+        "en": {
+          "name": "Joseph Stalin",
+          "type": "Dictator and politician",
+          "description": "General Secretary of the Communist Party of the Soviet Union",
+          "nation": "Soviet Union"
+        },
+        "ru": {
+          "name": "Иосиф Сталин",
+          "type": "Диктатор и политик",
+          "description": "Генеральный секретарь Коммунистической партии Советского Союза",
+          "nation": "Советский Союз"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "char_josip_tito_1892",
+      "birth": 1892,
+      "death": 1980,
+      "birthPlaceId": "place_kumrovec",
+      "mainPlaceId": "place_belgrade",
+      "placeIds": [
+        "place_kumrovec",
+        "place_belgrade",
+        "place_vienna"
+      ],
+      "eventIds": [
+        "event_yugoslavia_formation"
+      ],
+      "labels": {
+        "it": {
+          "name": "Josip Tito",
+          "type": "Statista e rivoluzionario",
+          "description": "Leader della Jugoslavia socialista dal 1945 fino alla sua morte.",
+          "nation": "Jugoslavia"
+        },
+        "en": {
+          "name": "Josip Tito",
+          "type": "Statesman and revolutionary",
+          "description": "Leader of socialist Yugoslavia from 1945 until his death.",
+          "nation": "Yugoslavia"
+        },
+        "ru": {
+          "name": "Иосип Тито",
+          "type": "Государственный деятель и революционер",
+          "description": "Лидер социалистической Югославии с 1945 года до своей смерти.",
+          "nation": "Югославия"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "char_leon_trotsky_1879",
+      "birth": 1879,
+      "death": 1940,
+      "birthPlaceId": "place_yanovka",
+      "mainPlaceId": "place_moscow",
+      "placeIds": [
+        "place_yanovka",
+        "place_moscow",
+        "place_saint_petersburg",
+        "place_mexico_city",
+        "place_vienna"
+      ],
+      "eventIds": [
+        "event_russian_revolution_1917",
+        "event_russian_civil_war"
+      ],
+      "labels": {
+        "it": {
+          "name": "Leon Trotsky",
+          "type": "Rivoluzionario e politico",
+          "description": "Teorico marxista, leader bolscevico e fondatore dell'Armata Rossa",
+          "nation": "Russia"
+        },
+        "en": {
+          "name": "Leon Trotsky",
+          "type": "Revolutionary and politician",
+          "description": "Marxist theorist, Bolshevik leader and founder of the Red Army",
+          "nation": "Russia"
+        },
+        "ru": {
+          "name": "Лев Троцкий",
+          "type": "Революционер и политик",
+          "description": "Марксистский теоретик, лидер большевиков и основатель Красной Армии",
+          "nation": "Россия"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "char_sigmund_freud_1856",
+      "birth": 1856,
+      "death": 1939,
+      "birthPlaceId": "place_pribor",
+      "mainPlaceId": "place_vienna",
+      "placeIds": [
+        "place_pribor",
+        "place_vienna",
+        "place_london"
+      ],
+      "eventIds": [],
+      "labels": {
+        "it": {
+          "name": "Sigmund Freud",
+          "type": "Neurologo e psicoanalista",
+          "description": "Fondatore della psicoanalisi, ha sviluppato teorie sulla mente inconscia, i sogni e la sessualità infantile.",
+          "nation": "Austria"
+        },
+        "en": {
+          "name": "Sigmund Freud",
+          "type": "Neurologist and psychoanalyst",
+          "description": "Founder of psychoanalysis, developed theories on the unconscious mind, dreams, and infantile sexuality.",
+          "nation": "Austria"
+        },
+        "ru": {
+          "name": "Зигмунд Фрейд",
+          "type": "Невролог и психоаналитик",
+          "description": "Основатель психоанализа, разработал теории о бессознательном, сновидениях и детской сексуальности.",
+          "nation": "Австрия"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "char_vladimir_lenin_1870",
+      "birth": 1870,
+      "death": 1924,
+      "birthPlaceId": "place_simbirsk",
+      "mainPlaceId": "place_moscow",
+      "placeIds": [
+        "place_simbirsk",
+        "place_moscow",
+        "place_saint_petersburg"
+      ],
+      "eventIds": [
+        "event_october_revolution"
+      ],
+      "labels": {
+        "it": {
+          "name": "Vladimir Lenin",
+          "type": "Rivoluzionario e politico",
+          "description": "Leader della Rivoluzione d'Ottobre e fondatore dell'Unione Sovietica",
+          "nation": "Russia"
+        },
+        "en": {
+          "name": "Vladimir Lenin",
+          "type": "Revolutionary and politician",
+          "description": "Leader of the October Revolution and founder of the Soviet Union",
+          "nation": "Russia"
+        },
+        "ru": {
+          "name": "Владимир Ленин",
+          "type": "Революционер и политик",
+          "description": "Лидер Октябрьской революции и основатель Советского Союза",
+          "nation": "Россия"
+        }
+      },
+      "source": "deepseek_llm"
+    },
+    {
+      "id": "char_winston_churchill_1874",
+      "birth": 1874,
+      "death": 1965,
+      "birthPlaceId": "place_blenheim_palace",
+      "mainPlaceId": "place_london",
+      "placeIds": [
+        "place_blenheim_palace",
+        "place_london",
+        "place_woodstock",
+        "place_jalta"
+      ],
+      "eventIds": [
+        "event_second_world_war"
+      ],
+      "labels": {
+        "it": {
+          "name": "Winston Churchill",
+          "type": "Statista e Primo Ministro",
+          "description": "Primo Ministro del Regno Unito durante la Seconda Guerra Mondiale.",
+          "nation": "Regno Unito"
+        },
+        "en": {
+          "name": "Winston Churchill",
+          "type": "Statesman and Prime Minister",
+          "description": "Prime Minister of the United Kingdom during World War II.",
+          "nation": "United Kingdom"
+        },
+        "ru": {
+          "name": "Уинстон Черчилль",
+          "type": "Государственный деятель и премьер-министр",
+          "description": "Премьер-министр Великобритании во время Второй мировой войны.",
+          "nation": "Великобритания"
+        }
+      },
+      "source": "deepseek_llm"
+    }
+  ]
+}

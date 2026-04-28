@@ -1,0 +1,325 @@
+﻿<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History Explorer - Reti e Connessioni Storiche</title>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- vis-network CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/styles/vis-network.min.css" rel="stylesheet" />
+    
+        <link rel="stylesheet" href="index.css" />
+</head>
+<body>
+    <header>
+        <div class="header-top">
+            <h1 data-i18n="app.title">History Explorer</h1>
+            <span class="header-copyright">Copyright © 2026 Alessio Ivan Stecca</span>
+        </div>
+        <p class="subtitle" data-i18n="app.subtitle">Esplora le connessioni tra personaggi, luoghi ed eventi dal Medioevo all'eta contemporanea (500-2026 d.C.)</p>
+    </header>
+    
+    <div class="controls">
+        <div class="controls-main">
+            <div class="slider-container">
+                <div class="epoch-controls">
+                    <label for="epochSelect" data-i18n="controls.epoch">Epoca:</label>
+                    <select id="epochSelect" class="epoch-select">
+                        <option value="medieval" data-i18n="epoch.medievalOption">Medioevo (500-1500)</option>
+                        <option value="moderna" data-i18n="epoch.modernOption">Eta moderna (1501-1789)</option>
+                        <option value="contemporary" data-i18n="epoch.contemporaryOption">Eta contemporanea (1790-2026)</option>
+                        <option value="all" data-i18n="epoch.allOption">Tutto periodo (500-2026)</option>
+                    </select>
+                    <span id="epochBadge" class="epoch-badge">Medioevo</span>
+                </div>
+                <label for="yearSlider" data-i18n="controls.period">Periodo Storico:</label>
+                <input type="range" id="yearSlider" min="500" max="1500" value="1000" step="10">
+                <div class="year-display" id="yearDisplay">1000 d.C.</div>
+                <label for="radiusSlider" data-i18n="controls.radius">Raggio (km):</label>
+                <input type="range" id="radiusSlider" min="100" max="2000" value="500" step="100">
+                <div class="year-display" id="radiusDisplay">500 km</div>
+            </div>
+        </div>
+        <div class="controls-actions">
+            <button id="toggleKbEditorDrawer" class="btn kb-editor-btn" data-i18n="buttons.kbEditor">Editor KB</button>
+            <button id="toggleEnrichmentDrawer" class="btn enrichment-btn" data-i18n="buttons.enrichment">Arricchimento KB</button>
+            <button id="toggleUtilityDrawer" class="btn menu-btn" data-i18n="buttons.tools">Menu guida e strumenti</button>
+            <a class="btn secondary" href="https://forms.gle/yfSdtVMi7bcZZohv9" target="_blank" rel="noopener noreferrer">Contattaci</a>
+            <button id="clearSelectionBtn" class="btn secondary" data-i18n="buttons.clearSelection">Azzera filtro click</button>
+            <div class="controls-language">
+                <label for="languageSelect" data-i18n="controls.language">Lingua:</label>
+                <select id="languageSelect" class="epoch-select">
+                    <option value="it">Italiano</option>
+                    <option value="en">English</option>
+                    <option value="ru">Русский</option>
+                </select>
+            </div>
+            <div class="controls-donation">
+                <script type="text/javascript" src="https://storage.ko-fi.com/cdn/widget/Widget_2.js"></script>
+                <script type="text/javascript">kofiwidget2.init('Support me on Ko-fi', '#72a4f2', 'T6T21YLL7L');kofiwidget2.draw();</script>
+            </div>
+        </div>
+        <div id="searchStatus" class="search-status global-status" data-i18n="status.initial">Click sulla mappa o su un luogo per filtrare i personaggi per distanza.</div>
+    </div>
+
+    <div id="utilityBackdrop" class="utility-backdrop"></div>
+    <aside id="utilityDrawer" class="utility-drawer" aria-hidden="true">
+        <div class="utility-header">
+            <h3 data-i18n="drawer.utility.title">Guida e Cache</h3>
+            <button id="closeUtilityDrawer" class="utility-close" type="button" aria-label="Chiudi menu" data-i18n-aria-label="aria.closeMenu">x</button>
+        </div>
+        <div class="utility-content">
+            <details class="cache-panel">
+                <summary data-i18n="drawer.utility.cacheTools">Strumenti Cache (uso avanzato)</summary>
+                <div class="cache-note" data-i18n="drawer.utility.cacheNote">Import/export e pulizia cache per manutenzione o consolidamento dati nel database JSON.</div>
+                <div class="cache-tools">
+                    <input type="text" id="cacheKeyInput" class="cache-key-input" placeholder="Chiavi cache (es. dante, federico oppure medieval_seed_characters_v2)" data-i18n-placeholder="form.cacheKey.placeholder">
+                    <button id="deleteCacheKeyBtn" class="btn secondary" data-i18n="buttons.deleteCacheKey">Cancella Chiave</button>
+                    <button id="clearCacheBtn" class="btn secondary" data-i18n="buttons.clearCache">Svuota Cache</button>
+                    <button id="exportCacheBtn" class="btn" data-i18n="buttons.exportCacheJson">Esporta Cache JSON</button>
+                    <button id="importCacheBtn" class="btn" data-i18n="buttons.importCacheJson">Importa Cache JSON</button>
+                    <button id="consolidateDbBtn" class="btn secondary" data-i18n="buttons.consolidateDb">Consolida Nel Database</button>
+                    <input type="file" id="importCacheFileInput" accept=".json,application/json" style="display:none;">
+                </div>
+            </details>
+            <details class="cache-panel" open>
+                <summary data-i18n="drawer.utility.cityRegistry">Registro citta e coordinate</summary>
+                <div id="cityRegistryStatus" class="city-registry-status">0 citta registrate.</div>
+                <div id="cityRegistryList" class="city-registry-list" aria-live="polite"></div>
+            </details>
+            <details class="help-box">
+                <summary data-i18n="drawer.utility.help">Come funziona la ricerca DeepSeek e l'inserimento personaggi</summary>
+                <ul>
+                    <li data-i18n="drawer.utility.help1">Clicca su API Key e inserisci la tua chiave API di DeepSeek (https://platform.deepseek.com).</li>
+                    <li data-i18n="drawer.utility.help2">Puoi scrivere sia un nome singolo sia una query libera, ad esempio: max 5 personaggi vissuti a Baghdad tra il 900 e il 1200.</li>
+                    <li data-i18n="drawer.utility.help3">L'LLM genera dati storici e coordinate geografiche.</li>
+                    <li data-i18n="drawer.utility.help4">I risultati vengono salvati automaticamente in cache locale (localStorage).</li>
+                    <li data-i18n="drawer.utility.help5">Le ricerche duplicate usano i dati in cache, risparmiando crediti API.</li>
+                    <li data-i18n="drawer.utility.help6">Prima di salvare una nuova chiave cache, l'app mostra un'anteprima e segnala eventuali duplicati gia presenti nel database.</li>
+                    <li data-i18n="drawer.utility.help7">Con Esporta Cache JSON puoi scaricare i risultati cache per integrarli nel file JSON del database.</li>
+                    <li data-i18n="drawer.utility.help8">Con Importa Cache JSON puoi ricaricare un export precedente e ripristinare risultati/personaggi.</li>
+                    <li data-i18n="drawer.utility.help9">Con Cancella Chiave puoi rimuovere una o piu chiavi cache separate da virgola.</li>
+                    <li data-i18n="drawer.utility.help10">Con Svuota Cache elimini tutte le cache gestite dall'app (ricerche + seed locale).</li>
+                    <li data-i18n="drawer.utility.help11">Con Consolida Nel Database scarichi un JSON unico gia pronto per sostituire/aggiornare il database locale.</li>
+                    <li data-i18n="drawer.utility.help12">Per aggiungere personaggi manualmente usa il menu Arricchimento KB.</li>
+                    <li data-i18n="drawer.utility.help13">Eventi e altre citta nel modulo si separano con virgola: Roma, Parigi, Napoli.</li>
+                </ul>
+            </details>
+        </div>
+    </aside>
+
+    <div id="enrichmentBackdrop" class="enrichment-backdrop"></div>
+    <aside id="enrichmentDrawer" class="enrichment-drawer" aria-hidden="true">
+        <div class="utility-header">
+            <h3 data-i18n="drawer.enrichment.title">Arricchimento Knowledge Base</h3>
+            <button id="closeEnrichmentDrawer" class="utility-close" type="button" aria-label="Chiudi arricchimento" data-i18n-aria-label="aria.closeEnrichment">x</button>
+        </div>
+        <div class="utility-content">
+            <section class="enrichment-section">
+                <h4 data-i18n="drawer.enrichment.searchTitle">Ricerca Online (DeepSeek LLM)</h4>
+                <div class="search-container" style="margin-top:0;">
+                    <input type="text" id="sparqlSearchInput" class="search-input" placeholder="Es. Dante Alighieri oppure max 5 personaggi vissuti a Baghdad tra il 900 e il 1200" data-i18n-placeholder="form.search.placeholder">
+                    <button id="sparqlSearchBtn" class="btn" data-i18n="buttons.search">Cerca</button>
+                    <button id="setupApiKeyBtn" class="btn secondary" data-i18n="buttons.apiKey">API Key</button>
+                </div>
+            </section>
+
+            <section class="enrichment-section">
+                <h4 data-i18n="drawer.enrichment.structuredTitle">Ricerca online con LLM Strutturata</h4>
+                <form id="structuredSearchForm" class="structured-grid">
+                    <input id="structuredCount" type="number" min="1" max="10" required placeholder="Numero personaggi (obbligatorio)" data-i18n-placeholder="form.structured.count">
+                    <input id="structuredPlace" type="text" placeholder="Luogo (opzionale)" data-i18n-placeholder="form.structured.place">
+                    <input id="structuredStartYear" type="number" min="500" max="2026" placeholder="Periodo inizio (opzionale)" data-i18n-placeholder="form.structured.startYear">
+                    <input id="structuredEndYear" type="number" min="500" max="2026" placeholder="Periodo fine (opzionale)" data-i18n-placeholder="form.structured.endYear">
+                    <button type="submit" class="btn full" data-i18n="form.structured.submit">Cerca con campi strutturati</button>
+                </form>
+            </section>
+
+            <section class="enrichment-section">
+                <h4 data-i18n="drawer.enrichment.manualTitle">Aggiungi Personaggio Manualmente</h4>
+                <form id="addCharacterForm">
+                    <div class="form-grid">
+                        <input id="newName" type="text" placeholder="Nome" required data-i18n-placeholder="form.manual.name">
+                        <input id="newType" type="text" placeholder="Tipo (es. Re, Poeta)" required data-i18n-placeholder="form.manual.type">
+                        <input id="newBirth" type="number" min="500" max="2026" placeholder="Nascita" required data-i18n-placeholder="form.manual.birth">
+                        <input id="newDeath" type="number" min="500" max="2026" placeholder="Morte" required data-i18n-placeholder="form.manual.death">
+                        <input id="newLat" type="number" step="0.0001" min="-90" max="90" placeholder="Latitudine" required data-i18n-placeholder="form.manual.lat">
+                        <input id="newLon" type="number" step="0.0001" min="-180" max="180" placeholder="Longitudine" required data-i18n-placeholder="form.manual.lon">
+                    </div>
+                    <div class="form-grid full" style="margin-top: 0.5rem;">
+                        <input id="newBirthPlace" type="text" placeholder="Luogo di nascita (es. Firenze)" required data-i18n-placeholder="form.manual.birthPlace">
+                        <input id="newCities" type="text" placeholder="Altre citta separate da virgola (opzionale)" data-i18n-placeholder="form.manual.cities">
+                        <input id="newEvents" type="text" placeholder="Eventi separati da virgola" required data-i18n-placeholder="form.manual.events">
+                        <textarea id="newDescription" rows="2" placeholder="Breve descrizione" data-i18n-placeholder="form.manual.description"></textarea>
+                    </div>
+                    <div class="form-note" data-i18n="drawer.enrichment.manualNote">Suggerimento: usa citta condivise con altri personaggi per vedere connessioni nel grafo.</div>
+                    <button type="submit" class="btn" data-i18n="buttons.add">Aggiungi</button>
+                    <div id="addFeedback" class="feedback"></div>
+                </form>
+            </section>
+        </div>
+    </aside>
+
+    <div id="kbEditorBackdrop" class="kb-editor-backdrop"></div>
+    <aside id="kbEditorDrawer" class="kb-editor-drawer" aria-hidden="true">
+        <div class="utility-header">
+            <h3 data-i18n="drawer.kb.title">Editor Knowledge Base (protetto)</h3>
+            <button id="closeKbEditorDrawer" class="utility-close" type="button" aria-label="Chiudi editor KB" data-i18n-aria-label="aria.closeKbEditor">x</button>
+        </div>
+        <div class="utility-content">
+            <section class="kb-editor-auth">
+                <h4 data-i18n="drawer.kb.authTitle">Accesso con password</h4>
+                <p class="kb-editor-status" data-i18n="drawer.kb.authDescription">Questa area consente visualizzazione e modifica delle entry del database.</p>
+                <div class="kb-editor-auth-row">
+                    <input id="kbEditorPasswordInput" type="password" class="kb-editor-password" placeholder="Inserisci password editor" data-i18n-placeholder="form.kb.password">
+                    <button id="kbEditorUnlockBtn" class="btn" type="button" data-i18n="buttons.unlock">Sblocca</button>
+                    <button id="kbEditorLockBtn" class="btn secondary" type="button" data-i18n="buttons.lock">Blocca</button>
+                </div>
+                <div id="kbEditorAuthStatus" class="kb-editor-status" data-i18n="kb.statusLocked">Stato: bloccato</div>
+            </section>
+
+            <section id="kbEditorMain" class="kb-editor-main" aria-hidden="true">
+                <div class="kb-list-panel">
+                    <div class="kb-list-head">
+                        <input id="kbEditorSearchInput" type="text" placeholder="Filtra per nome, luogo o ID" data-i18n-placeholder="form.kb.search">
+                        <div id="kbEditorListStatus" class="kb-list-status" data-i18n="kb.initialListStatus">0 entry</div>
+                    </div>
+                    <div id="kbEditorList" class="kb-list-body"></div>
+                </div>
+
+                <div class="kb-editor-form-panel">
+                    <div class="kb-editor-form-grid">
+                        <input id="kbFieldId" type="text" placeholder="ID" readonly data-i18n-placeholder="form.kb.id">
+                        <input id="kbFieldName" type="text" placeholder="Nome" data-i18n-placeholder="form.kb.name">
+                        <input id="kbFieldBirth" type="number" min="500" max="2026" placeholder="Nascita" data-i18n-placeholder="form.kb.birth">
+                        <input id="kbFieldDeath" type="number" min="500" max="2026" placeholder="Morte" data-i18n-placeholder="form.kb.death">
+                        <input id="kbFieldType" type="text" placeholder="Tipo" data-i18n-placeholder="form.kb.type">
+                        <input id="kbFieldNation" type="text" placeholder="Nazione" data-i18n-placeholder="form.kb.nation">
+                        <input id="kbFieldLat" type="number" step="0.0001" min="-90" max="90" placeholder="Latitudine" data-i18n-placeholder="form.kb.lat">
+                        <input id="kbFieldLon" type="number" step="0.0001" min="-180" max="180" placeholder="Longitudine" data-i18n-placeholder="form.kb.lon">
+                        <input id="kbFieldBirthPlace" class="full" type="text" placeholder="Luogo di nascita" data-i18n-placeholder="form.kb.birthPlace">
+                        <input id="kbFieldCities" class="full" type="text" placeholder="Citta (separate da virgola)" data-i18n-placeholder="form.kb.cities">
+                        <input id="kbFieldPlaces" class="full" type="text" placeholder="Luoghi (separati da virgola)" data-i18n-placeholder="form.kb.places">
+                        <input id="kbFieldEvents" class="full" type="text" placeholder="Eventi (separati da virgola)" data-i18n-placeholder="form.kb.events">
+                        <textarea id="kbFieldDescription" class="full" rows="4" placeholder="Descrizione" data-i18n-placeholder="form.kb.description"></textarea>
+                    </div>
+                    <div class="kb-editor-actions">
+                        <button id="kbEditorSaveBtn" class="btn" type="button" data-i18n="buttons.saveChanges">Salva modifiche</button>
+                        <button id="kbEditorExportBtn" class="btn secondary" type="button" data-i18n="buttons.exportUpdatedJson">Esporta JSON aggiornato</button>
+                    </div>
+                    <div id="kbEditorFeedback" class="feedback"></div>
+                    <div class="kb-editor-note" data-i18n="drawer.kb.note">Nota: la password e locale lato client. Per sicurezza reale serve autenticazione lato server.</div>
+                </div>
+            </section>
+        </div>
+    </aside>
+    
+    <div class="main-container">
+        <div id="map"></div>
+        <div class="resize-handle" id="resizeHandle"></div>
+        <div class="sidebar">
+            <div class="panel">
+            <h2 data-i18n="stats.title">Statistiche</h2>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="charCount">0</div>
+                        <div class="stat-label" data-i18n="stats.characters">Personaggi</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="placeCount">0</div>
+                        <div class="stat-label" data-i18n="stats.places">Luoghi</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="eventCount">0</div>
+                        <div class="stat-label" data-i18n="stats.events">Eventi</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="connCount">0</div>
+                        <div class="stat-label" data-i18n="stats.connections">Connessioni</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <h2 data-i18n="panel.charactersInPeriod">Personaggi nel Periodo</h2>
+                <div id="characterList">
+                    <div class="loading" data-i18n="loading.selectPeriod">Seleziona un periodo per vedere i personaggi...</div>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-title-row">
+                    <h2 data-i18n="panel.network">Rete di Connessioni</h2>
+                    <button id="expandNetworkBtn" class="network-expand-btn" type="button" data-i18n="buttons.expand">Espandi</button>
+                </div>
+                <div class="network-legend" aria-label="Legenda colori personaggi" data-i18n-aria-label="aria.networkLegend">
+                    <span class="network-legend-item">
+                        <span class="network-legend-dot contemporary" aria-hidden="true"></span>
+                        <span data-i18n="network.contemporary">Contemporanei</span>
+                    </span>
+                    <span class="network-legend-item">
+                        <span class="network-legend-dot non-contemporary" aria-hidden="true"></span>
+                        <span data-i18n="network.nonContemporary">Non contemporanei</span>
+                    </span>
+                </div>
+                <div id="network"></div>
+                <div class="info-box" id="networkInfo">
+                    <span data-i18n="network.infoInitial">Clicca su un personaggio per vedere le connessioni con altri personaggi attraverso citta ed eventi comuni.</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal API Key -->
+    <div id="apiKeyModal" class="modal">
+        <div class="modal-content">
+            <h2 data-i18n="modal.api.title">Configurazione DeepSeek API</h2>
+            <p><strong data-i18n="modal.api.where">Dove prendere la key:</strong></p>
+            <p data-i18n="modal.api.step1">1. Vai su https://platform.deepseek.com</p>
+            <p data-i18n="modal.api.step2">2. Crea un account e accedi</p>
+            <p data-i18n="modal.api.step3">3. Nella sezione API, copia la tua "Secret Key"</p>
+            <p><strong data-i18n="modal.api.privacy">Nota sulla privacy: la key viene salvata solo nel tuo browser (localStorage), mai inviata a server terzi.</strong></p>
+            <input type="password" id="apiKeyInput" placeholder="Incolla la tua DeepSeek API Key" data-i18n-placeholder="form.api.placeholder">
+            <div id="apiStatus" class="api-status disconnected">API Key non configurata</div>
+            <div class="modal-buttons">
+                <button class="modal-buttons btn-save" onclick="saveApiKey()" data-i18n="buttons.save">Salva</button>
+                <button class="modal-buttons btn-cancel" onclick="closeApiKeyModal()" data-i18n="buttons.cancel">Annulla</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="searchReviewModal" class="modal">
+        <div class="modal-content">
+            <h2 data-i18n="modal.review.title">Conferma Risultati LLM</h2>
+            <p id="searchReviewTitle" data-i18n="modal.review.description">Verifica i risultati prima di salvarli in cache.</p>
+            <div id="searchReviewSummary" class="review-summary"></div>
+            <div id="searchReviewList" class="review-list"></div>
+            <div class="modal-buttons">
+                <button id="confirmSearchReviewBtn" class="modal-buttons btn-save" data-i18n="buttons.confirmSave">Conferma e salva</button>
+                <button id="cancelSearchReviewBtn" class="modal-buttons btn-cancel" data-i18n="buttons.cancel">Annulla</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="networkPopupModal" class="network-popup-modal">
+        <div class="network-popup-content">
+            <div class="network-popup-header">
+                <h3 data-i18n="modal.network.title">Rete di Connessioni - Vista estesa</h3>
+                <button id="closeNetworkPopupBtn" class="network-popup-close" type="button" aria-label="Chiudi rete estesa" data-i18n-aria-label="aria.closeExpandedNetwork">x</button>
+            </div>
+            <div id="networkPopup"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+    
+    <script src="index.js"></script>
+</body>
+</html>
+
